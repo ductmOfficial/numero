@@ -21,6 +21,19 @@ export const en: Messages = {
       "Every calculation runs in your browser. Your name and birth date are never sent or stored on a server.",
     disclaimer: "For reference and entertainment only.",
   },
+  form: {
+    title: "Your details",
+    fullName: "Full name",
+    fullNameHint: "Your full name as on your birth certificate; accents are optional.",
+    birthDate: "Birth date",
+    submit: "See my numbers",
+    errors: {
+      "no-letters": "Enter a name with at least one letter.",
+      invalid: "Enter a full birth date: day, month and year.",
+      "too-early": "The birth date must be 1 January 1900 or later.",
+      "in-future": "The birth date cannot be after today.",
+    },
+  },
   notFound: {
     title: "Page not found",
     body: "This page does not exist or has moved.",
