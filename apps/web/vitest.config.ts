@@ -1,0 +1,16 @@
+import { defineConfig } from "vitest/config";
+
+export default defineConfig({
+  // tsconfig keeps JSX for Next.js; compile it here for component tests.
+  oxc: { jsx: { runtime: "automatic" } },
+  test: {
+    environment: "jsdom",
+    include: ["{lib,components}/**/*.test.{ts,tsx}"],
+    setupFiles: ["./vitest.setup.ts"],
+    coverage: {
+      include: ["{lib,components}/**/*.{ts,tsx}"],
+      exclude: ["**/*.test.{ts,tsx}"],
+      thresholds: { lines: 90, functions: 90, branches: 90, statements: 90 },
+    },
+  },
+});
