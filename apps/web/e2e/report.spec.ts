@@ -18,6 +18,7 @@ test("the report shows Mây's numbers and keeps them after a reload", async ({ p
       .first();
   await expect(value("Đường đời")).toContainText("11");
   await expect(page.getByText("1+9+8+5+0+4+2+9 = 38 → 3+8 = 11")).toBeVisible();
+  await expect(page.getByText("Người truyền cảm hứng").first()).toBeVisible();
   await expect(value("Sứ mệnh")).toContainText("33");
   await expect(value("Linh hồn")).toContainText("7");
   await expect(value("Nhân cách")).toContainText("8");
