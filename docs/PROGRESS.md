@@ -11,8 +11,8 @@ Scope and behaviour are in [SPEC.md](SPEC.md); working rules in [CONVENTIONS.md]
 | #   | Step                                                      | Branch                  | Status |
 | --- | --------------------------------------------------------- | ----------------------- | ------ |
 | 1   | Tailor the monorepo: drop the sample package and database | `chore/tailor-template` | ✅     |
-| 2   | `@numero/core` calculations and ADR 0001                  | `feat/core`             | 🔄     |
-| 3   | Next.js app shell: locales, themes, Sen UI                | `feat/web-shell`        | ⬜     |
+| 2   | `@numero/core` calculations and ADR 0001                  | `feat/core`             | ✅     |
+| 3   | Next.js app shell: locales, themes, Sen UI                | `feat/web-shell`        | 🔄     |
 | 4   | Browser CI job: Playwright and axe                        | `ci/browser`            | ⬜     |
 
 ## P1 · Report and share image
@@ -25,14 +25,17 @@ Scope and behaviour are in [SPEC.md](SPEC.md); working rules in [CONVENTIONS.md]
 
 ## Decisions
 
-| Decision                                      | Reason                                                                           |
-| --------------------------------------------- | -------------------------------------------------------------------------------- |
-| No database or server-side storage in the MVP | Names and birth dates stay in the browser; every page is static                  |
-| One interpretation per number                 | 24 articles (12 numbers × 2 locales) instead of 168 keeps the content reviewable |
+| Decision                                      | Reason                                                                               |
+| --------------------------------------------- | ------------------------------------------------------------------------------------ |
+| No database or server-side storage in the MVP | Names and birth dates stay in the browser; every page is static                      |
+| `next-themes` for light and dark              | Sets `data-theme` before the first paint on static pages, so the theme never flashes |
+| One interpretation per number                 | 24 articles (12 numbers × 2 locales) instead of 168 keeps the content reviewable     |
 
 ## Proposed for Sen UI
 
-None yet.
+| Component                            | Used for                                                              |
+| ------------------------------------ | --------------------------------------------------------------------- |
+| Toggle button group (`aria-pressed`) | Theme switch in the header; built from `Button` in `apps/web` for now |
 
 ## Issues
 

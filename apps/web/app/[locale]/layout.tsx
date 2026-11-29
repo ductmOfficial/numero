@@ -1,0 +1,58 @@
+import "../globals.css";
+
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
+import { SiteHeader } from "../../components/SiteHeader";
+import { ThemeProvider } from "../../components/ThemeProvider";
+import { LOCALES, getMessages, isLocale } from "../../lib/i18n";
+
+// Only the listed locales exist; anything else is a 404.
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return LOCALES.map((locale) => ({ locale }));
+}
+
+interface LocaleParams {
+  readonly params: Promise<{ locale: string }>;
+}
+
+export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
+  const { locale } = await params;
+  const t = getMessages(locale).meta;
+  return {
+    title: { default: t.title, template: "%s · Numero" },
+    description: t.description,
+    alternates: {
+      canonical: `/${locale}`,
+      languages: Object.fromEntries(LOCALES.map((l) => [l, `/${l}`])),
+    },
+  };
+}
+
+export default async function LocaleLayout({
+  children,
+  params,
+}: LocaleParams & { readonly children: ReactNode }) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const t = getMessages(locale).header;
+  return (
+    // next-themes sets data-theme before hydration, hence suppressHydrationWarning.
+    <html lang={locale} suppressHydrationWarning>
+      <body className="min-h-dvh bg-sen-bg font-sen text-sen-fg antialiased">
+        <ThemeProvider>
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-sen-md focus:bg-sen-surface focus:px-4 focus:py-2"
+          >
+            {t.skipToContent}
+          </a>
+          <SiteHeader locale={locale} />
+          {children}
+        </ThemeProvider>
+      </body>
+    </html>
+  );
+}

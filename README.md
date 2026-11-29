@@ -12,20 +12,22 @@ The readings are for reference and entertainment only.
 
 ## What's inside
 
-| Area        | Tools                                                                  |
-| ----------- | ---------------------------------------------------------------------- |
-| Monorepo    | [pnpm](https://pnpm.io) workspaces, [Turborepo](https://turborepo.com) |
-| Language    | TypeScript 6 (strict), Node.js 24 LTS                                  |
-| Lint/format | ESLint 10 (flat config, type-aware `typescript-eslint`), Prettier 3    |
-| Testing     | Vitest 5, Testing Library, v8 coverage                                 |
-| CI          | GitHub Actions, protected `main` branch (ruleset), Dependabot          |
-| Conventions | Conventional Commits (commitlint + husky), PR template, issue forms    |
+| Area        | Tools                                                                                                              |
+| ----------- | ------------------------------------------------------------------------------------------------------------------ |
+| Web         | Next.js 16 (App Router, static pages), React 19, Tailwind CSS 4, [Sen UI](https://ductmofficial.github.io/sen-ui/) |
+| Monorepo    | [pnpm](https://pnpm.io) workspaces, [Turborepo](https://turborepo.com)                                             |
+| Language    | TypeScript 6 (strict), Node.js 24 LTS                                                                              |
+| Lint/format | ESLint 10 (flat config, type-aware `typescript-eslint`), Prettier 3                                                |
+| Testing     | Vitest 5, Testing Library, v8 coverage                                                                             |
+| CI          | GitHub Actions, protected `main` branch (ruleset), Dependabot                                                      |
+| Conventions | Conventional Commits (commitlint + husky), PR template, issue forms                                                |
 
 ## Structure
 
 ```
 .
-├── apps/                       # applications
+├── apps/
+│   └── web/                    # Next.js App Router site: /vi and /en, light and dark themes
 ├── packages/
 │   ├── core/                   # @numero/core: calculations, pure TypeScript, no dependencies
 │   ├── eslint-config/          # @repo/eslint-config: `base`, `react`, `next`, `vite` flat configs
@@ -58,14 +60,15 @@ pnpm install          # also installs the commit-msg hook
 
 ## Commands
 
-| Command                  | What it does                   |
-| ------------------------ | ------------------------------ |
-| `pnpm build`             | Builds every package and app   |
-| `pnpm lint`              | ESLint, no warnings allowed    |
-| `pnpm typecheck`         | TypeScript without emitting    |
-| `pnpm test`              | Unit and component tests       |
-| `pnpm test:coverage`     | Tests with coverage thresholds |
-| `pnpm format` / `:check` | Prettier write / check         |
+| Command                  | What it does                              |
+| ------------------------ | ----------------------------------------- |
+| `pnpm dev`               | Runs the site at http://localhost:3000/vi |
+| `pnpm build`             | Builds every package and app              |
+| `pnpm lint`              | ESLint, no warnings allowed               |
+| `pnpm typecheck`         | TypeScript without emitting               |
+| `pnpm test`              | Unit and component tests                  |
+| `pnpm test:coverage`     | Tests with coverage thresholds            |
+| `pnpm format` / `:check` | Prettier write / check                    |
 
 On machines with little memory, add `--concurrency=2` to Turborepo commands, for example
 `pnpm turbo run build --concurrency=2`.
