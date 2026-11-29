@@ -34,6 +34,58 @@ export const en: Messages = {
       "in-future": "The birth date cannot be after today.",
     },
   },
+  report: {
+    metaTitle: "Your numbers",
+    title: "Your numbers",
+    loading: "Working it out…",
+    empty: {
+      title: "Nothing entered yet",
+      body: "Enter your full name and birth date to see your numbers. They are kept in this browser tab only and are gone when you close it.",
+      action: "Enter your details",
+    },
+    edit: "Edit details",
+    core: "Core numbers",
+    cycles: "Personal year and month",
+    cyclesNote: "The personal year follows the calendar year and changes on 1 January.",
+    working: "Working",
+    missing: {
+      expression: "The name has no letters, so this number cannot be worked out.",
+      soulUrge: "The name has no vowels, so this number cannot be worked out.",
+      personality: "The name has no consonants, so this number cannot be worked out.",
+    },
+    disclaimer:
+      "For reference and entertainment only; not a substitute for professional advice on health, money or relationships.",
+    indicators: {
+      lifePath: {
+        name: "Life Path",
+        intro: "From every digit of your birth date; your general direction.",
+      },
+      expression: {
+        name: "Expression",
+        intro: "From every letter of your full name; how you use your abilities.",
+      },
+      soulUrge: {
+        name: "Soul Urge",
+        intro: "From the vowels of your full name; what you want deep down.",
+      },
+      personality: {
+        name: "Personality",
+        intro: "From the consonants of your full name; the impression you give others.",
+      },
+      birthday: {
+        name: "Birthday",
+        intro: "From the day of the month you were born; a talent that stands out.",
+      },
+      personalYear: {
+        name: "Personal Year",
+        intro: "From your birth day and month with the current year; the theme of this year.",
+      },
+      personalMonth: {
+        name: "Personal Month",
+        intro: "Your personal year plus the current month; the theme of this month.",
+      },
+    },
+  },
   notFound: {
     title: "Page not found",
     body: "This page does not exist or has moved.",

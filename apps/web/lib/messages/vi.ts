@@ -33,6 +33,58 @@ export const vi = {
       "in-future": "Ngày sinh không được sau hôm nay.",
     },
   },
+  report: {
+    metaTitle: "Các con số của bạn",
+    title: "Các con số của bạn",
+    loading: "Đang tính…",
+    empty: {
+      title: "Chưa có thông tin",
+      body: "Nhập họ tên và ngày sinh để xem các con số. Thông tin chỉ được giữ trong thẻ trình duyệt này và mất khi bạn đóng thẻ.",
+      action: "Nhập thông tin",
+    },
+    edit: "Sửa thông tin",
+    core: "Các con số chính",
+    cycles: "Năm và tháng cá nhân",
+    cyclesNote: "Năm cá nhân tính theo năm dương lịch, đổi vào ngày 1 tháng 1.",
+    working: "Cách tính",
+    missing: {
+      expression: "Họ tên không có chữ cái nào nên không tính được số này.",
+      soulUrge: "Họ tên không có nguyên âm nên không tính được số này.",
+      personality: "Họ tên không có phụ âm nên không tính được số này.",
+    },
+    disclaimer:
+      "Nội dung mang tính tham khảo và giải trí, không thay cho lời khuyên chuyên môn về sức khoẻ, tiền bạc hay các mối quan hệ.",
+    indicators: {
+      lifePath: {
+        name: "Đường đời",
+        intro: "Tính từ mọi chữ số của ngày sinh; nói về hướng đi chung của bạn.",
+      },
+      expression: {
+        name: "Sứ mệnh",
+        intro: "Tính từ mọi chữ cái trong họ tên; nói về cách bạn thể hiện năng lực.",
+      },
+      soulUrge: {
+        name: "Linh hồn",
+        intro: "Tính từ các nguyên âm trong họ tên; nói về điều bạn mong muốn bên trong.",
+      },
+      personality: {
+        name: "Nhân cách",
+        intro: "Tính từ các phụ âm trong họ tên; nói về ấn tượng bạn để lại cho người khác.",
+      },
+      birthday: {
+        name: "Ngày sinh",
+        intro: "Tính từ ngày trong tháng bạn sinh; nói về một năng khiếu nổi bật.",
+      },
+      personalYear: {
+        name: "Năm cá nhân",
+        intro: "Tính từ ngày, tháng sinh và năm hiện tại; nói về chủ đề của năm nay.",
+      },
+      personalMonth: {
+        name: "Tháng cá nhân",
+        intro: "Năm cá nhân cộng với tháng hiện tại; nói về chủ đề của tháng này.",
+      },
+    },
+  },
   notFound: {
     title: "Không tìm thấy trang",
     body: "Trang này không tồn tại hoặc đã được chuyển đi.",
