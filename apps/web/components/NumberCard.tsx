@@ -1,14 +1,15 @@
 import type { NumberReading } from "@numero/core";
-import type { ReactNode } from "react";
+import type { NumberMeaning } from "../content";
 
 interface NumberCardProps {
   readonly name: string;
   readonly intro: string;
   readonly reading: NumberReading | undefined;
+  /** What the value means; shared by every indicator. */
+  readonly meaning: NumberMeaning | undefined;
   /** Shown instead of the value when the number cannot be worked out. */
   readonly missing?: string;
   readonly workingLabel: string;
-  readonly children?: ReactNode;
 }
 
 /** One number of the report: its name, value, what it is calculated from and the working. */
@@ -16,9 +17,9 @@ export function NumberCard({
   name,
   intro,
   reading,
+  meaning,
   missing,
   workingLabel,
-  children,
 }: NumberCardProps) {
   return (
     <article className="rounded-sen-lg border border-sen-border bg-sen-surface p-4">
@@ -29,6 +30,12 @@ export function NumberCard({
         </p>
       </div>
       <p className="mt-1 text-sm text-sen-fg-muted">{intro}</p>
+      {meaning && (
+        <>
+          <p className="mt-3 font-medium">{meaning.title}</p>
+          <p className="mt-1">{meaning.summary}</p>
+        </>
+      )}
       {reading ? (
         <p className="mt-3 text-sm">
           <span className="text-sen-fg-muted">{workingLabel}: </span>
@@ -37,7 +44,6 @@ export function NumberCard({
       ) : (
         <p className="mt-3 text-sm">{missing}</p>
       )}
-      {children}
     </article>
   );
 }

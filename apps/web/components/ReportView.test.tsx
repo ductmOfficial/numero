@@ -32,6 +32,7 @@ describe("ReportView", () => {
     const lifePath = card(t.indicators.lifePath.name);
     expect(lifePath.getByText("11")).toBeInTheDocument();
     expect(lifePath.getByText("1+9+8+5+0+4+2+9 = 38 → 3+8 = 11")).toBeInTheDocument();
+    expect(lifePath.getByText("Người truyền cảm hứng")).toBeInTheDocument();
     expect(card(t.indicators.expression.name).getByText("33")).toBeInTheDocument();
     expect(card(t.indicators.soulUrge.name).getByText("7")).toBeInTheDocument();
     expect(card(t.indicators.personality.name).getByText("8")).toBeInTheDocument();

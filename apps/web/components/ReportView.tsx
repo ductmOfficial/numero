@@ -8,6 +8,7 @@ import {
   validateInput,
 } from "@numero/core";
 import Link from "next/link";
+import { getContent } from "../content";
 import { type Locale, getMessages } from "../lib/i18n";
 import { formatDate, formatMonth } from "../lib/format";
 import { localToday } from "../lib/input";
@@ -35,6 +36,7 @@ function work(fullName: string, birthDate: string): Worked | undefined {
 /** The report for the input kept in this tab, worked out in the browser. */
 export function ReportView({ locale }: { readonly locale: Locale }) {
   const t = getMessages(locale).report;
+  const { numbers } = getContent(locale);
   const stored = useStoredInput();
   if (!stored.ready) return <p role="status">{t.loading}</p>;
   const worked = stored.input && work(stored.input.fullName, stored.input.birthDate);
@@ -62,6 +64,7 @@ export function ReportView({ locale }: { readonly locale: Locale }) {
         name={extra ? `${t.indicators[key].name} · ${extra}` : t.indicators[key].name}
         intro={t.indicators[key].intro}
         reading={report[key]}
+        meaning={report[key] && numbers[report[key].value]}
         missing={missing[key]}
         workingLabel={t.working}
       />
