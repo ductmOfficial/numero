@@ -6,6 +6,8 @@ Pythagorean numerology ("thần số học") reports in Vietnamese and English. 
 birth date and get your core numbers, how each one was worked out, your birth chart, and an image
 to share. Everything is calculated in the browser: names and birth dates never reach a server.
 
+How the numbers are calculated, with worked examples: [ADR 0001](docs/adr/0001-calculation-method.md).
+
 The readings are for reference and entertainment only.
 
 ## What's inside
@@ -25,6 +27,7 @@ The readings are for reference and entertainment only.
 .
 ├── apps/                       # applications
 ├── packages/
+│   ├── core/                   # @numero/core: calculations, pure TypeScript, no dependencies
 │   ├── eslint-config/          # @repo/eslint-config: `base`, `react`, `next`, `vite` flat configs
 │   ├── prettier-config/        # @repo/prettier-config
 │   └── typescript-config/      # @repo/typescript-config: base, node, react-library, nextjs, vite-app

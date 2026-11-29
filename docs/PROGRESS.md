@@ -10,8 +10,8 @@ Scope and behaviour are in [SPEC.md](SPEC.md); working rules in [CONVENTIONS.md]
 
 | #   | Step                                                      | Branch                  | Status |
 | --- | --------------------------------------------------------- | ----------------------- | ------ |
-| 1   | Tailor the monorepo: drop the sample package and database | `chore/tailor-template` | 🔄     |
-| 2   | `@numero/core` calculations and ADR 0001                  | `feat/core`             | ⬜     |
+| 1   | Tailor the monorepo: drop the sample package and database | `chore/tailor-template` | ✅     |
+| 2   | `@numero/core` calculations and ADR 0001                  | `feat/core`             | 🔄     |
 | 3   | Next.js app shell: locales, themes, Sen UI                | `feat/web-shell`        | ⬜     |
 | 4   | Browser CI job: Playwright and axe                        | `ci/browser`            | ⬜     |
 
