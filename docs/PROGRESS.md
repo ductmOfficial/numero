@@ -12,8 +12,11 @@ Scope and behaviour are in [SPEC.md](SPEC.md); working rules in [CONVENTIONS.md]
 | --- | --------------------------------------------------------- | ----------------------- | ------ |
 | 1   | Tailor the monorepo: drop the sample package and database | `chore/tailor-template` | ✅     |
 | 2   | `@numero/core` calculations and ADR 0001                  | `feat/core`             | ✅     |
-| 3   | Next.js app shell: locales, themes, Sen UI                | `feat/web-shell`        | 🔄     |
-| 4   | Browser CI job: Playwright and axe                        | `ci/browser`            | ⬜     |
+| 3   | Next.js app shell: locales, themes, Sen UI                | `feat/web-shell`        | ✅     |
+| 4   | Browser CI job: Playwright and axe                        | `ci/browser`            | ✅     |
+
+At the end of P0: 40 tests in `@numero/core` (100 % coverage), 9 unit and component tests in
+`apps/web`, and 21 browser tests (desktop and phone, axe in light and dark).
 
 ## P1 · Report and share image
 
