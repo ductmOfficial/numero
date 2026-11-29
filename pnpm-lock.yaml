@@ -193,6 +193,9 @@ importers:
       '@ductmofficial/sen-ui':
         specifier: 0.5.0
         version: 0.5.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@numero/core':
+        specifier: workspace:*
+        version: link:../../packages/core
       next:
         specifier: 16.4.6
         version: 16.4.6(@playwright/test@1.65.1)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
