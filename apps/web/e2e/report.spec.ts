@@ -29,6 +29,10 @@ test("the report shows Mây's numbers and keeps them after a reload", async ({ p
     page.getByText("Nội dung mang tính tham khảo và giải trí", { exact: false }),
   ).toBeVisible();
 
+  const grid = page.getByRole("table", { name: "Lưới ngày sinh" });
+  await expect(grid.getByRole("cell", { name: "Số 9: 2 lần" })).toBeVisible();
+  await expect(page.getByText("Các số không có trong ngày sinh: 3, 6, 7.")).toBeVisible();
+
   await page.reload();
   await expect(value("Đường đời")).toContainText("11");
 

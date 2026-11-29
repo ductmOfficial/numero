@@ -53,6 +53,21 @@ export const en: Messages = {
       soulUrge: "The name has no vowels, so this number cannot be worked out.",
       personality: "The name has no consonants, so this number cannot be worked out.",
     },
+    chart: {
+      title: "Birth chart",
+      intro:
+        "The digits of your birth date on the grid 3 6 9 / 2 5 8 / 1 4 7. Zeros are not counted.",
+      caption: "Birth chart grid",
+      cell: "{digit}: {count}",
+      times: "{count} times",
+      absent: "none",
+      missing: "Digits not in the birth date: {digits}.",
+      noneMissing: "The birth date has every digit from 1 to 9.",
+      full: "Full arrows",
+      fullNone: "No arrow is full.",
+      empty: "Empty arrows",
+      emptyNone: "No arrow is empty.",
+    },
     disclaimer:
       "For reference and entertainment only; not a substitute for professional advice on health, money or relationships.",
     indicators: {

@@ -52,6 +52,20 @@ export const vi = {
       soulUrge: "Họ tên không có nguyên âm nên không tính được số này.",
       personality: "Họ tên không có phụ âm nên không tính được số này.",
     },
+    chart: {
+      title: "Biểu đồ ngày sinh",
+      intro: "Các chữ số của ngày sinh xếp trên lưới 3 6 9 / 2 5 8 / 1 4 7. Số 0 không được tính.",
+      caption: "Lưới ngày sinh",
+      cell: "Số {digit}: {count}",
+      times: "{count} lần",
+      absent: "không có",
+      missing: "Các số không có trong ngày sinh: {digits}.",
+      noneMissing: "Ngày sinh có đủ các số từ 1 đến 9.",
+      full: "Mũi tên đầy",
+      fullNone: "Không có mũi tên nào đầy.",
+      empty: "Mũi tên trống",
+      emptyNone: "Không có mũi tên nào trống.",
+    },
     disclaimer:
       "Nội dung mang tính tham khảo và giải trí, không thay cho lời khuyên chuyên môn về sức khoẻ, tiền bạc hay các mối quan hệ.",
     indicators: {
