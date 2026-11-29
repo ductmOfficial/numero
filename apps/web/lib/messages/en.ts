@@ -111,6 +111,25 @@ export const en: Messages = {
       },
     },
   },
+  numbers: {
+    listTitle: "The 12 numbers",
+    listIntro:
+      "Each number has one meaning, whether it is your Life Path, Expression or another indicator.",
+    heading: "Number {n}",
+    metaTitle: "Number {n}: {title}",
+    keywords: "Keywords",
+    strengths: "Strengths",
+    cautions: "Worth watching",
+    appearsIn: "{n} can be your",
+    master:
+      "11, 22 and 33 are master numbers: when a total reaches one of them, it is not reduced further.",
+    readMore: "More about {n}",
+    calculate: "Work out your numbers",
+    share: "Share this page",
+    copied: "Link copied.",
+    previous: "Previous number",
+    next: "Next number",
+  },
   notFound: {
     title: "Page not found",
     body: "This page does not exist or has moved.",

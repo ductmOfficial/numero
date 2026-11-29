@@ -11,6 +11,7 @@ import Link from "next/link";
 import { getContent } from "../content";
 import { BirthChart } from "./BirthChart";
 import { type Locale, getMessages } from "../lib/i18n";
+import { fill } from "../lib/fill";
 import { formatDate, formatMonth } from "../lib/format";
 import { localToday } from "../lib/input";
 import { useStoredInput } from "../lib/useStoredInput";
@@ -37,7 +38,8 @@ function work(fullName: string, birthDate: string): Worked | undefined {
 
 /** The report for the input kept in this tab, worked out in the browser. */
 export function ReportView({ locale }: { readonly locale: Locale }) {
-  const t = getMessages(locale).report;
+  const messages = getMessages(locale);
+  const t = messages.report;
   const { numbers, arrows } = getContent(locale);
   const stored = useStoredInput();
   if (!stored.ready) return <p role="status">{t.loading}</p>;
@@ -69,6 +71,12 @@ export function ReportView({ locale }: { readonly locale: Locale }) {
         meaning={report[key] && numbers[report[key].value]}
         missing={missing[key]}
         workingLabel={t.working}
+        more={
+          report[key] && {
+            href: `/${locale}/numbers/${String(report[key].value)}`,
+            text: fill(messages.numbers.readMore, { n: report[key].value }),
+          }
+        }
       />
     </li>
   );
