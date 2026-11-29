@@ -17,6 +17,6 @@
 ## Checklist
 
 - [ ] PR title follows Conventional Commits (`type(scope): summary`)
-- [ ] `pnpm format:check` and `pnpm turbo run lint typecheck test build` pass locally
+- [ ] `pnpm format:check` and `pnpm turbo run lint typecheck test:coverage build` pass locally
 - [ ] Tests cover the new or changed behavior
 - [ ] `docs/PROGRESS.md`, `docs/SPEC.md` or README updated if the change affects them
