@@ -15,6 +15,7 @@ import { formatDate, formatMonth } from "../lib/format";
 import { localToday } from "../lib/input";
 import { useStoredInput } from "../lib/useStoredInput";
 import { NumberCard } from "./NumberCard";
+import { ShareImage } from "./ShareImage";
 
 const CORE = ["lifePath", "expression", "soulUrge", "personality", "birthday"] as const;
 type Indicator = (typeof CORE)[number] | "personalYear" | "personalMonth";
@@ -106,6 +107,23 @@ export function ReportView({ locale }: { readonly locale: Locale }) {
           {t.chart.title}
         </h2>
         <BirthChart chart={report.chart} arrows={arrows} t={t.chart} />
+      </section>
+
+      <section aria-labelledby="share-title" className="mt-8">
+        <h2 id="share-title" className="text-xl font-semibold">
+          {t.share.title}
+        </h2>
+        <ShareImage
+          t={t.share}
+          rows={CORE.map((key) => {
+            const reading = report[key];
+            return {
+              name: t.indicators[key].name,
+              value: reading ? String(reading.value) : "—",
+              title: reading ? numbers[reading.value].title : "",
+            };
+          })}
+        />
       </section>
     </>
   );

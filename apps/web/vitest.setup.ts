@@ -6,3 +6,6 @@ import { afterEach } from "vitest";
 afterEach(() => {
   cleanup();
 });
+
+// jsdom has no canvas; return no context instead of logging "not implemented".
+HTMLCanvasElement.prototype.getContext = () => null;
