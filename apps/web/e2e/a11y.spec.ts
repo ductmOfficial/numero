@@ -1,7 +1,15 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const PAGES = ["/vi", "/en", "/vi/report", "/vi/numbers/11", "/en/numbers/7", "/vi/no-such-page"];
+const PAGES = [
+  "/vi",
+  "/en",
+  "/vi/report",
+  "/vi/numbers/11",
+  "/en/numbers/7",
+  "/vi/about",
+  "/vi/no-such-page",
+];
 
 for (const colorScheme of ["light", "dark"] as const) {
   for (const path of PAGES) {

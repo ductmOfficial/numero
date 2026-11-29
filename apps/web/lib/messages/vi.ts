@@ -127,6 +127,45 @@ export const vi = {
     previous: "Số trước",
     next: "Số sau",
   },
+  about: {
+    metaTitle: "Về Numero",
+    description:
+      "Numero tính các con số thần số học Pitago thế nào, xử lý chữ Y ra sao và dữ liệu của bạn đi đâu.",
+    title: "Về Numero",
+    lead: "Numero tính các con số thần số học theo trường phái Pitago và cho bạn xem từng bước tính, để bạn tự kiểm tra hoặc so với nguồn khác.",
+    method: {
+      title: "Cách tính",
+      body: [
+        "Mỗi chữ cái có một giá trị từ 1 đến 9: A, J, S là 1; B, K, T là 2; C, L, U là 3; D, M, V là 4; E, N, W là 5; F, O, X là 6; G, P, Y là 7; H, Q, Z là 8; I, R là 9. Dấu tiếng Việt được bỏ đi và Đ được tính như D.",
+        "Numero cộng tất cả chữ số của ngày sinh (hoặc giá trị của mọi chữ cái trong tên) rồi rút gọn tổng bằng cách cộng các chữ số của nó, đến khi còn một chữ số. Nếu tổng là 11, 22 hoặc 33 thì giữ nguyên: đó là các số bậc thầy.",
+        "Một số tài liệu rút gọn riêng ngày, tháng, năm (hoặc từng chữ trong tên) trước rồi mới cộng lại. Hai cách có thể cho kết quả khác nhau: ví dụ ngày 29/04/1985 cho Đường đời 11 khi cộng tất cả và 2 khi rút gọn từng phần. Numero dùng cách cộng tất cả vì đây là cách phổ biến trong tài liệu tiếng Việt.",
+      ],
+    },
+    y: {
+      title: "Chữ Y",
+      body: "Numero tính Y là nguyên âm, vì trong tên tiếng Việt Y đọc như i (Thủy, Duy, Mỹ). Vì vậy Y được tính vào Linh hồn, không vào Nhân cách. Nếu nguồn khác coi Y là phụ âm, hai số này có thể khác.",
+    },
+    year: {
+      title: "Năm và tháng cá nhân",
+      body: "Năm cá nhân tính theo năm dương lịch và đổi vào ngày 1 tháng 1, theo ngày trên thiết bị của bạn. Tháng cá nhân là năm cá nhân cộng với tháng hiện tại.",
+    },
+    privacy: {
+      title: "Dữ liệu của bạn",
+      body: [
+        "Mọi phép tính chạy ngay trong trình duyệt. Họ tên và ngày sinh không được gửi tới máy chủ nào, không nằm trong đường dẫn và không được ghi lại.",
+        "Thông tin bạn nhập chỉ được giữ trong thẻ trình duyệt đang mở để bạn tải lại trang hay đổi ngôn ngữ, và mất khi bạn đóng thẻ. Ảnh chia sẻ chỉ có các con số, không có họ tên hay ngày sinh. Numero không dùng cookie theo dõi hay công cụ thống kê.",
+      ],
+    },
+    disclaimer: {
+      title: "Nên xem các con số thế nào",
+      body: "Thần số học không phải khoa học. Nội dung ở đây mô tả xu hướng và thói quen để bạn tự suy ngẫm, mang tính tham khảo và giải trí. Đừng dựa vào nó để quyết định về sức khoẻ, tiền bạc, công việc hay các mối quan hệ.",
+    },
+  },
+  footer: {
+    about: "Về Numero",
+    numbers: "12 con số",
+    note: "Tính ngay trên trình duyệt. Tham khảo và giải trí.",
+  },
   notFound: {
     title: "Không tìm thấy trang",
     body: "Trang này không tồn tại hoặc đã được chuyển đi.",
