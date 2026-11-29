@@ -9,6 +9,7 @@ import {
 } from "@numero/core";
 import Link from "next/link";
 import { getContent } from "../content";
+import { BirthChart } from "./BirthChart";
 import { type Locale, getMessages } from "../lib/i18n";
 import { formatDate, formatMonth } from "../lib/format";
 import { localToday } from "../lib/input";
@@ -36,7 +37,7 @@ function work(fullName: string, birthDate: string): Worked | undefined {
 /** The report for the input kept in this tab, worked out in the browser. */
 export function ReportView({ locale }: { readonly locale: Locale }) {
   const t = getMessages(locale).report;
-  const { numbers } = getContent(locale);
+  const { numbers, arrows } = getContent(locale);
   const stored = useStoredInput();
   if (!stored.ready) return <p role="status">{t.loading}</p>;
   const worked = stored.input && work(stored.input.fullName, stored.input.birthDate);
@@ -98,6 +99,13 @@ export function ReportView({ locale }: { readonly locale: Locale }) {
           {card("personalYear", String(today.year))}
           {card("personalMonth", formatMonth(today, locale))}
         </ul>
+      </section>
+
+      <section aria-labelledby="chart-title" className="mt-8">
+        <h2 id="chart-title" className="text-xl font-semibold">
+          {t.chart.title}
+        </h2>
+        <BirthChart chart={report.chart} arrows={arrows} t={t.chart} />
       </section>
     </>
   );
