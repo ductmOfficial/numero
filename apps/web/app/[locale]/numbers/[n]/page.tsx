@@ -8,6 +8,7 @@ import { getContent } from "../../../../content";
 import { fill } from "../../../../lib/fill";
 import { DEFAULT_LOCALE, getMessages, isLocale } from "../../../../lib/i18n";
 import { indicatorsFor, isMaster, neighbours, parseCoreValue } from "../../../../lib/numbers";
+import { pageMetadata } from "../../../../lib/site";
 
 // Only 1–9, 11, 22 and 33 exist.
 export const dynamicParams = false;
@@ -29,11 +30,13 @@ async function resolve(params: NumberParams["params"]) {
 }
 
 export async function generateMetadata({ params }: NumberParams): Promise<Metadata> {
-  const { n, meaning, t } = await resolve(params);
-  return {
-    title: fill(t.numbers.metaTitle, { n, title: meaning.title }),
-    description: meaning.summary,
-  };
+  const { locale, n, meaning, t } = await resolve(params);
+  return pageMetadata(
+    locale,
+    `/numbers/${String(n)}`,
+    fill(t.numbers.metaTitle, { n, title: meaning.title }),
+    meaning.summary,
+  );
 }
 
 export default async function NumberPage({ params }: NumberParams) {

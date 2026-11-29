@@ -1,6 +1,20 @@
+import type { Metadata } from "next";
 import { InputForm } from "../../components/InputForm";
 import { NumberList } from "../../components/NumberList";
 import { DEFAULT_LOCALE, getMessages, isLocale } from "../../lib/i18n";
+import { pageMetadata } from "../../lib/site";
+
+export async function generateMetadata({
+  params,
+}: {
+  readonly params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale: param } = await params;
+  const locale = isLocale(param) ? param : DEFAULT_LOCALE;
+  const t = getMessages(locale).meta;
+  // An absolute title: the home page is not "… · Numero".
+  return { ...pageMetadata(locale, "", t.title, t.description), title: { absolute: t.title } };
+}
 
 export default async function HomePage({
   params,

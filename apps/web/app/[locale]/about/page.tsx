@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import { DEFAULT_LOCALE, getMessages, isLocale } from "../../../lib/i18n";
+import { pageMetadata } from "../../../lib/site";
 
 interface AboutParams {
   readonly params: Promise<{ locale: string }>;
 }
 
 export async function generateMetadata({ params }: AboutParams): Promise<Metadata> {
-  const { locale } = await params;
+  const { locale: param } = await params;
+  const locale = isLocale(param) ? param : DEFAULT_LOCALE;
   const t = getMessages(locale).about;
-  return { title: t.metaTitle, description: t.description };
+  return pageMetadata(locale, "/about", t.metaTitle, t.description);
 }
 
 function Section({

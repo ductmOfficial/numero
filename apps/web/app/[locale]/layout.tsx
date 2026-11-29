@@ -6,7 +6,8 @@ import type { ReactNode } from "react";
 import { SiteFooter } from "../../components/SiteFooter";
 import { SiteHeader } from "../../components/SiteHeader";
 import { ThemeProvider } from "../../components/ThemeProvider";
-import { LOCALES, getMessages, isLocale } from "../../lib/i18n";
+import { DEFAULT_LOCALE, LOCALES, getMessages, isLocale } from "../../lib/i18n";
+import { SITE_URL, pageMetadata } from "../../lib/site";
 
 // Only the listed locales exist; anything else is a 404.
 export const dynamicParams = false;
@@ -20,15 +21,15 @@ interface LocaleParams {
 }
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
-  const { locale } = await params;
+  const { locale: param } = await params;
+  const locale = isLocale(param) ? param : DEFAULT_LOCALE;
   const t = getMessages(locale).meta;
+  // Pages set their own canonical and alternates; these are the defaults for the rest.
   return {
+    ...pageMetadata(locale, "", t.title, t.description),
+    metadataBase: SITE_URL,
     title: { default: t.title, template: "%s · Numero" },
-    description: t.description,
-    alternates: {
-      canonical: `/${locale}`,
-      languages: Object.fromEntries(LOCALES.map((l) => [l, `/${l}`])),
-    },
+    applicationName: "Numero",
   };
 }
 

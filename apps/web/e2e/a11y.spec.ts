@@ -1,5 +1,18 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { type Page, expect, test } from "@playwright/test";
+
+/**
+ * axe on a settled page: the theme buttons have hydrated and colour transitions are off, so
+ * contrast is never measured halfway through a transition.
+ */
+async function violations(page: Page) {
+  await expect(page.locator('header [aria-pressed="true"]')).toHaveCount(1);
+  await page.addStyleTag({ content: "*, *::before, *::after { transition: none !important; }" });
+  const result = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+    .analyze();
+  return result.violations;
+}
 
 const PAGES = [
   "/vi",
@@ -17,10 +30,7 @@ for (const colorScheme of ["light", "dark"] as const) {
       await page.emulateMedia({ colorScheme });
       await page.goto(path);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-      const { violations } = await new AxeBuilder({ page })
-        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-        .analyze();
-      expect(violations).toEqual([]);
+      expect(await violations(page)).toEqual([]);
     });
   }
 
@@ -34,9 +44,6 @@ for (const colorScheme of ["light", "dark"] as const) {
     await page.emulateMedia({ colorScheme });
     await page.goto("/vi/report");
     await expect(page.getByRole("table", { name: "Lưới ngày sinh" })).toBeVisible();
-    const { violations } = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-      .analyze();
-    expect(violations).toEqual([]);
+    expect(await violations(page)).toEqual([]);
   });
 }

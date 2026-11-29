@@ -1,15 +1,21 @@
 import type { Metadata } from "next";
 import { ReportView } from "../../../components/ReportView";
 import { DEFAULT_LOCALE, getMessages, isLocale } from "../../../lib/i18n";
+import { pageMetadata } from "../../../lib/site";
 
 interface ReportParams {
   readonly params: Promise<{ locale: string }>;
 }
 
 export async function generateMetadata({ params }: ReportParams): Promise<Metadata> {
-  const { locale } = await params;
+  const { locale: param } = await params;
+  const locale = isLocale(param) ? param : DEFAULT_LOCALE;
+  const t = getMessages(locale);
   // The report holds personal numbers: keep it out of search results.
-  return { title: getMessages(locale).report.metaTitle, robots: { index: false, follow: true } };
+  return {
+    ...pageMetadata(locale, "/report", t.report.metaTitle, t.meta.description),
+    robots: { index: false, follow: true },
+  };
 }
 
 export default async function ReportPage({ params }: ReportParams) {
