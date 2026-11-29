@@ -70,13 +70,28 @@ pnpm install          # also installs the commit-msg hook
 | `pnpm test:coverage`     | Tests with coverage thresholds            |
 | `pnpm format` / `:check` | Prettier write / check                    |
 
+### Browser tests
+
+End-to-end and accessibility tests run against the production build, on a desktop and a phone
+viewport, in light and dark mode:
+
+```bash
+pnpm build
+pnpm --filter web e2e
+```
+
+Playwright uses its own Chromium (`pnpm --filter web exec playwright install chromium` once). To
+use an installed Chrome instead, set `CHROME_PATH`, for example
+`CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" pnpm --filter web e2e`.
+
 On machines with little memory, add `--concurrency=2` to Turborepo commands, for example
 `pnpm turbo run build --concurrency=2`.
 
 ## Contributing
 
 Every change goes through a pull request with a Conventional Commits title; CI must be green
-before it merges. See [docs/CONVENTIONS.md](docs/CONVENTIONS.md).
+before it merges: `Verify` (format, commit messages, lint, typecheck, tests with coverage,
+build) and `Browser` (end-to-end and accessibility). See [docs/CONVENTIONS.md](docs/CONVENTIONS.md).
 
 ## License
 

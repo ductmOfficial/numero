@@ -6,6 +6,8 @@ dist/
 .next/
 next-env.d.ts
 coverage/
+playwright-report/
+test-results/
 .turbo/
 *.tsbuildinfo
 
