@@ -1,4 +1,5 @@
 import type { NumberReading } from "@numero/core";
+import Link from "next/link";
 import type { NumberMeaning } from "../content";
 
 interface NumberCardProps {
@@ -10,6 +11,8 @@ interface NumberCardProps {
   /** Shown instead of the value when the number cannot be worked out. */
   readonly missing?: string;
   readonly workingLabel: string;
+  /** A link to the number's own page. */
+  readonly more?: { readonly href: string; readonly text: string };
 }
 
 /** One number of the report: its name, value, what it is calculated from and the working. */
@@ -20,6 +23,7 @@ export function NumberCard({
   meaning,
   missing,
   workingLabel,
+  more,
 }: NumberCardProps) {
   return (
     <article className="rounded-sen-lg border border-sen-border bg-sen-surface p-4">
@@ -43,6 +47,13 @@ export function NumberCard({
         </p>
       ) : (
         <p className="mt-3 text-sm">{missing}</p>
+      )}
+      {more && (
+        <p className="mt-3 text-sm">
+          <Link href={more.href} className="underline underline-offset-4">
+            {more.text}
+          </Link>
+        </p>
       )}
     </article>
   );

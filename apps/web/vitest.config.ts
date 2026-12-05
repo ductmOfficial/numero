@@ -9,7 +9,8 @@ export default defineConfig({
     setupFiles: ["./vitest.setup.ts"],
     coverage: {
       include: ["{lib,components,content}/**/*.{ts,tsx}"],
-      exclude: ["**/*.test.{ts,tsx}"],
+      // og.tsx renders with next/og at build time; the browser tests fetch its images.
+      exclude: ["**/*.test.{ts,tsx}", "lib/og.tsx"],
       thresholds: { lines: 90, functions: 90, branches: 90, statements: 90 },
     },
   },
