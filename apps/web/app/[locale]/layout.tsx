@@ -3,6 +3,7 @@ import "../globals.css";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import { SiteFooter } from "../../components/SiteFooter";
 import { SiteHeader } from "../../components/SiteHeader";
 import { ThemeProvider } from "../../components/ThemeProvider";
 import { LOCALES, getMessages, isLocale } from "../../lib/i18n";
@@ -51,6 +52,7 @@ export default async function LocaleLayout({
           </a>
           <SiteHeader locale={locale} />
           {children}
+          <SiteFooter locale={locale} />
         </ThemeProvider>
       </body>
     </html>

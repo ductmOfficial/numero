@@ -2,13 +2,17 @@ import { describe, expect, it } from "vitest";
 import { LOCALES, getMessages, isLocale, otherLocale, switchLocalePath } from "./i18n";
 
 interface Tree {
-  readonly [key: string]: string | Tree;
+  readonly [key: string]: string | readonly string[] | Tree;
 }
 
-/** Every key path of a nested message object, such as "header.themes.dark". */
+/** Every key path of a nested message object, such as "header.themes.dark" or "x.body.1". */
 const keys = (tree: Tree, prefix = ""): string[] =>
   Object.entries(tree).flatMap(([k, v]) =>
-    typeof v === "string" ? [`${prefix}${k}`] : keys(v, `${prefix}${k}.`),
+    typeof v === "string"
+      ? [`${prefix}${k}`]
+      : Array.isArray(v)
+        ? v.map((_, i) => `${prefix}${k}.${String(i)}`)
+        : keys(v as Tree, `${prefix}${k}.`),
   );
 
 describe("messages", () => {
