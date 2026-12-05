@@ -66,6 +66,16 @@ export const vi = {
       empty: "Mũi tên trống",
       emptyNone: "Không có mũi tên nào trống.",
     },
+    share: {
+      title: "Ảnh chia sẻ",
+      intro: "Ảnh chỉ có năm con số chính, không có họ tên, ngày sinh hay lưới ngày sinh.",
+      heading: "Các con số của tôi",
+      footer: "Numero · Thần số học Pitago · tham khảo và giải trí",
+      alt: "Ảnh chia sẻ: {list}",
+      download: "Tải ảnh",
+      share: "Chia sẻ",
+      fileName: "numero.png",
+    },
     disclaimer:
       "Nội dung mang tính tham khảo và giải trí, không thay cho lời khuyên chuyên môn về sức khoẻ, tiền bạc hay các mối quan hệ.",
     indicators: {
@@ -98,6 +108,24 @@ export const vi = {
         intro: "Năm cá nhân cộng với tháng hiện tại; nói về chủ đề của tháng này.",
       },
     },
+  },
+  numbers: {
+    listTitle: "12 con số",
+    listIntro: "Mỗi con số có một ý nghĩa chung, dù nó là Đường đời, Sứ mệnh hay chỉ số khác.",
+    heading: "Số {n}",
+    metaTitle: "Số {n}: {title}",
+    keywords: "Từ khoá",
+    strengths: "Điểm mạnh",
+    cautions: "Điều nên để ý",
+    appearsIn: "Số {n} có thể là",
+    master:
+      "11, 22 và 33 là số bậc thầy: khi tổng bằng một trong ba số này thì không rút gọn tiếp.",
+    readMore: "Đọc thêm về số {n}",
+    calculate: "Tính các con số của bạn",
+    share: "Chia sẻ trang này",
+    copied: "Đã chép đường dẫn.",
+    previous: "Số trước",
+    next: "Số sau",
   },
   notFound: {
     title: "Không tìm thấy trang",

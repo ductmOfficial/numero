@@ -68,6 +68,16 @@ export const en: Messages = {
       empty: "Empty arrows",
       emptyNone: "No arrow is empty.",
     },
+    share: {
+      title: "Share image",
+      intro: "The image shows your five core numbers only: no name, birth date or birth chart.",
+      heading: "My numbers",
+      footer: "Numero · Pythagorean numerology · for entertainment",
+      alt: "Share image: {list}",
+      download: "Download image",
+      share: "Share",
+      fileName: "numero.png",
+    },
     disclaimer:
       "For reference and entertainment only; not a substitute for professional advice on health, money or relationships.",
     indicators: {
@@ -100,6 +110,25 @@ export const en: Messages = {
         intro: "Your personal year plus the current month; the theme of this month.",
       },
     },
+  },
+  numbers: {
+    listTitle: "The 12 numbers",
+    listIntro:
+      "Each number has one meaning, whether it is your Life Path, Expression or another indicator.",
+    heading: "Number {n}",
+    metaTitle: "Number {n}: {title}",
+    keywords: "Keywords",
+    strengths: "Strengths",
+    cautions: "Worth watching",
+    appearsIn: "{n} can be your",
+    master:
+      "11, 22 and 33 are master numbers: when a total reaches one of them, it is not reduced further.",
+    readMore: "More about {n}",
+    calculate: "Work out your numbers",
+    share: "Share this page",
+    copied: "Link copied.",
+    previous: "Previous number",
+    next: "Next number",
   },
   notFound: {
     title: "Page not found",

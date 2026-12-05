@@ -1,4 +1,5 @@
 import { InputForm } from "../../components/InputForm";
+import { NumberList } from "../../components/NumberList";
 import { DEFAULT_LOCALE, getMessages, isLocale } from "../../lib/i18n";
 
 export default async function HomePage({
@@ -17,7 +18,14 @@ export default async function HomePage({
         <InputForm locale={locale} t={t.form} />
       </section>
       <p className="mt-8 text-sen-fg-muted">{t.home.privacy}</p>
-      <p className="mt-2 text-sm text-sen-fg-muted">{t.home.disclaimer}</p>
+      <section aria-labelledby="numbers-title" className="mt-10">
+        <h2 id="numbers-title" className="text-xl font-semibold">
+          {t.numbers.listTitle}
+        </h2>
+        <p className="mt-1 text-sm text-sen-fg-muted">{t.numbers.listIntro}</p>
+        <NumberList locale={locale} />
+      </section>
+      <p className="mt-8 text-sm text-sen-fg-muted">{t.home.disclaimer}</p>
     </main>
   );
 }
