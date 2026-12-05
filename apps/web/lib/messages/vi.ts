@@ -66,6 +66,16 @@ export const vi = {
       empty: "Mũi tên trống",
       emptyNone: "Không có mũi tên nào trống.",
     },
+    share: {
+      title: "Ảnh chia sẻ",
+      intro: "Ảnh chỉ có năm con số chính, không có họ tên, ngày sinh hay lưới ngày sinh.",
+      heading: "Các con số của tôi",
+      footer: "Numero · Thần số học Pitago · tham khảo và giải trí",
+      alt: "Ảnh chia sẻ: {list}",
+      download: "Tải ảnh",
+      share: "Chia sẻ",
+      fileName: "numero.png",
+    },
     disclaimer:
       "Nội dung mang tính tham khảo và giải trí, không thay cho lời khuyên chuyên môn về sức khoẻ, tiền bạc hay các mối quan hệ.",
     indicators: {
