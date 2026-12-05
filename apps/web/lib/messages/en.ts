@@ -68,6 +68,16 @@ export const en: Messages = {
       empty: "Empty arrows",
       emptyNone: "No arrow is empty.",
     },
+    share: {
+      title: "Share image",
+      intro: "The image shows your five core numbers only: no name, birth date or birth chart.",
+      heading: "My numbers",
+      footer: "Numero · Pythagorean numerology · for entertainment",
+      alt: "Share image: {list}",
+      download: "Download image",
+      share: "Share",
+      fileName: "numero.png",
+    },
     disclaimer:
       "For reference and entertainment only; not a substitute for professional advice on health, money or relationships.",
     indicators: {

@@ -15,4 +15,20 @@ for (const colorScheme of ["light", "dark"] as const) {
       expect(violations).toEqual([]);
     });
   }
+
+  test(`a full report has no accessibility violations (${colorScheme})`, async ({ page }) => {
+    await page.addInitScript(() => {
+      window.sessionStorage.setItem(
+        "numero.input.v1",
+        JSON.stringify({ fullName: "Lê Thu Mây", birthDate: "1985-04-29" }),
+      );
+    });
+    await page.emulateMedia({ colorScheme });
+    await page.goto("/vi/report");
+    await expect(page.getByRole("table", { name: "Lưới ngày sinh" })).toBeVisible();
+    const { violations } = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(violations).toEqual([]);
+  });
 }
